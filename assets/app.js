@@ -236,13 +236,13 @@ function edgeLight(tile) {
     tile.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse') clear();});
     return tile;
 }
-function productCard(p, { homeCard = false } = {}) {
+function productCard(p) {
     const target=p.offer || startingPlan(p);
     const href = p.offer ? '#/'+productPath(p)+'?variant='+enc(target.id) : (previewMode ? '#/' : '/')+productPath(p);
     return edgeLight(D('a',{class:'itemcard product-tile',href,'data-testid':'product-card'},
         E('div','cardimage',artwork(p),E('span','plan-count',fmt(visibleVariants(p).length)+' بسته'),discounted(target) && E('span','discount',fmt(Math.round(100*(1-target.price/target.listPrice)))+'٪ تخفیف')),
         E('div','cardinfo',D('h3',{},p.name),E('span','purpose',p.offer?.name || brandOf(p)?.[1] || catName(p))),
-        E('div','cardfoot',target ? D('span',{},D('small',{},homeCard && !p.offer ? 'شروع از' : db.settings.demoCatalog ? (p.offer?'قیمت نمونه':'نمونه از') : (p.offer?'قیمت':'شروع از')),priceTag(target)):tag('ناموجود'),I('arrow'))));
+        E('div','cardfoot',target ? D('span',{},D('small',{},db.settings.demoCatalog ? (p.offer?'قیمت نمونه':'نمونه از') : (p.offer?'قیمت':'شروع از')),priceTag(target)):tag('ناموجود'),I('arrow'))));
 }
 function collection(kind) {
     if (kind==='sale') return db.products.flatMap(p=>visibleVariants(p).filter(discounted).map(offer=>({...p,offer})));
@@ -271,9 +271,9 @@ function planDetails(v) {
         A('پرسش از پشتیبانی','tickets','textlink','ticket'));
 }
 function articleCard(a) { return D('a', { class: 'itemcard', href: (previewMode ? '#/article/' : '/blog/') + enc(a.slug) }, E('div', 'cardimage', img(a.cover, a.slug, 'art')), E('div', 'cardinfo', D('small', {}, 'مجله / راهنما'), D('h3', {}, a.title), D('p', {}, a.summary)), E('div', 'cardfoot', D('small', {}, 'خواندن مطلب'), I('arrow'))); }
-function showcase(products, title, action, homeCard = false) {
+function showcase(products, title, action) {
     if (!products.length) return empty('هنوز محصولی منتشر نشده است.');
-    const strip = E('div', 'offer-strip', products.map(p=>productCard(p,{homeCard})));
+    const strip = E('div', 'offer-strip', products.map(productCard));
     const slide = direction => strip.scrollBy({left:direction * (strip.firstChild.offsetWidth + 14)});
     const prev = btn('›', () => slide(1), 'slide', null, {'aria-label':'محصول قبلی'});
     const next = btn('‹', () => slide(-1), 'slide', null, {'aria-label':'محصول بعدی'});
@@ -305,13 +305,22 @@ function storefront(picks,ai){
     ].filter(([,items])=>items.length);
     const tabs=D('div',{class:'pick-tabs','aria-label':'فیلتر منتخب SPNAS'});
     const shelf=E('div','shelf');
+    const comparison=E('section','section starter');
     function pick(index){
-        const [,items]=groups[index];
+        const [name,items]=groups[index];
         [...tabs.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
-        const panel=showcase(items,'منتخب SPNAS',A('همه محصولات ←','catalog','textlink'),true);
+        const panel=showcase(items,'منتخب SPNAS',A('همه محصولات ←','catalog','textlink'));
         panel.querySelector('.section-title').firstChild.after(tabs);
         shelf.replaceChildren(panel);
-        if (db.settings.demoCatalog) panel.append(E('div','sample-note','قیمت‌ها و تخفیف‌ها نمونه‌اند.'));
+        const rows=items.map(p=>{
+            const v=p.offer||startingPlan(p);
+            return v && A([E('span','service-name',brandOf(p)?logo(p):I('box'),p.name),
+                E('span','muted',v.name),priceTag(v),I('arrow')],productPath(p)+'?variant='+enc(v.id),'compare-line');
+        });
+        comparison.replaceChildren(sect(index===0?'مقایسه بسته‌های پایه':'مقایسه بسته‌ها · '+name,
+            db.settings.demoCatalog?'قیمت‌های نمونه به تومان':null,
+            A('مشاهده همه ←',index===0&&ai?routeFor(ai):name==='تخفیف‌ها'?'sale':'catalog','textlink')),
+            E('div','compare-list',rows));
     }
     groups.forEach(([name],i)=>tabs.append(btn(name,()=>{pick(i);tabs.children[i].focus({preventScroll:true})},'pick')));
     if(groups.length) pick(0);
@@ -327,22 +336,12 @@ function storefront(picks,ai){
         D('div',{},D('h3',{},title),D('p',{},desc),D('small',{},label+' ←')),
         E('span','mini-pass',I(icon))
     ],routeFor(category(key)),'promo '+key)));
-    const steps = [
-        ['انتخاب','سرویس و بستهٔ مناسب را انتخاب کنید.'],
-        ['پرداخت','مبلغ نهایی را بررسی و پرداخت کنید.'],
-        ['تحویل','وضعیت تحویل را در «سفارش‌های من» ببینید.']
-    ];
-    return [shelf,
-        E('section','section',sect('دسته‌بندی‌ها',null,A('همه محصولات ←','catalog','textlink')),shortcuts),
-        E('section','section',sect('خرید در ۳ قدم'),
-            E('ol','buy-steps',steps.map(([title,desc],i)=>D('li',{},
-                E('span','step-number',fmt(i+1)),D('div',{},D('h3',{},title),D('p',{},desc)))))),
-        promos,
-        E('div','section home-help',
-            D('section',{},sect('سؤالات متداول',null,A('همه سؤال‌ها ←','faq','textlink')),faqRows(FAQs.slice(0,3))),
-            db.articles.length>0 && D('section',{},sect('راهنمای خرید',null,A('مجله SPNAS ←','blog','textlink')),
-                E('div','guide-list',db.articles.slice(0,2).map(a=>A([a.title,I('arrow')],articlePath(a),'guide','note')))))];
-
+    return [shelf,E('section','section',sect('دسته‌بندی‌ها',null,A('همه محصولات ←','catalog','textlink')),shortcuts),
+        promos,comparison,
+        collection('best').length>0 && showcase(collection('best'),'پرفروش‌ها',A('مشاهده همه ←','best','textlink')),
+        db.articles.length>0 && E('section','section',sect('راهنمای خرید',null,A('مجله SPNAS ←','blog','textlink')),
+            E('div','guide-list',db.articles.slice(0,4).map(a=>A([a.title,I('arrow')],articlePath(a),'guide','note')))),
+        serviceGuide()];
 }
 
 function home() {
@@ -360,15 +359,14 @@ function home() {
     const plus=findProduct('chatgpt')?.variants.find(v=>v.name==='ChatGPT Plus'&&v.active);
     const gift=db.categories.find(c=>c.slug==='gift');
     return E('div','landing', E('section', 'hero compact', E('div', 'hero-copy',
-        D('h1', {}, 'خرید اشتراک و اعتبار دیجیتال'),
-        E('div','hero-action',D('span',{},'سرویس مورد نیازتان را پیدا کنید.'),A('دیدن محصولات','catalog','button primary','arrow')),
-        search,
-        E('div','quicklinks',ai && A('هوش مصنوعی','catalog?category='+enc(ai.id)),
+        E('div','pass-label',I('spark'),db.settings.brand+'  /  فروشگاه دیجیتال'),
+        D('h1', {}, 'خرید اشتراک و اعتبار دیجیتال'), search,
+        E('div','quicklinks',ai && A('هوش مصنوعی ←','catalog?category='+enc(ai.id)),
             plus && A('ChatGPT Plus','product/chatgpt?variant='+enc(plus.id)),
             gift && A('گیفت کارت','catalog?category='+enc(gift.id)),A('تخفیف‌ها','sale'))),
         E('div','hero-art app-stack', ['claude-color','gemini-color','openai'].map(name =>
             E('span','app-gem',D('img',{src:'assets/brands/'+name+'.svg',alt:'',width:88,height:88}))))),
-        serviceGuide(), storefront(picks,ai));
+        storefront(picks,ai));
 }
 function matchesProduct(p, query) {
     const terms=norm(query).split(/\s+/);
