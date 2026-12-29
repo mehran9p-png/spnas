@@ -544,24 +544,24 @@ details p{margin:8px 0;white-space:pre-line}
   .compact .shop-search{margin-top:12px;margin-bottom:10px}
 }
 
-/* Nova digital pass */
+/* Storefront */
 body:has(.landing) .catrail{display:none}
 .landing .hero.compact{
- background:radial-gradient(ellipse at 74% 0,#efe7ff,transparent 64%),linear-gradient(118deg,#b793f8,#d7bdff 62%,#c9a5fc);
- color:#201632;border-color:#d4b7fc;grid-template-columns:1.26fr 1fr;isolation:isolate
+ background:radial-gradient(ellipse at 15% 85%,#65429a,transparent 53%),linear-gradient(115deg,#412467,#25183e 68%,#201633);
+ color:#fff;border-color:#583b81;grid-template-columns:1.6fr 1fr;isolation:isolate
 }
-.landing .hero:before,.landing .hero:after{content:'';position:absolute;z-index:-1;left:-6%;width:65%;height:145%;top:30%;transform:rotate(-19deg);border-radius:48% 30%;background:linear-gradient(146deg,#8863d2,#bc9af4 36%,#faf2ff90 38%,transparent 75%);box-shadow:inset 0 8px 36px #7956af42}
-.landing .hero:after{left:16%;width:36%;top:18%;transform:rotate(45deg);background:linear-gradient(140deg,#8661cb66,#d0acfd 30%,#9772df88 54%,transparent 55%);border-radius:26%}
-.landing .hero-art{height:clamp(235px,21vw,302px);width:100%;object-fit:contain}
-.pass-label{display:flex;align-items:center;gap:8px;font-size:12px;color:#493268;margin-bottom:9px}
-.landing .hero-copy{padding:30px 6%}
-.landing .hero h1{font-size:clamp(25px,3vw,39px);line-height:1.55}
-.landing .hero .shop-search{background:#ffffffe6;border:1px solid #ffffffaa;max-width:100%;box-shadow:0 6px 20px #53248818;margin:16px 0 12px}
+.landing .hero:before,.landing .hero:after{content:'';position:absolute;z-index:-1;left:-7%;width:50%;height:150%;top:26%;transform:rotate(-19deg);border-radius:45%;background:linear-gradient(160deg,#b88aff42,transparent 65%);box-shadow:inset 0 1px #e0bbff36}
+.landing .hero:after{left:6%;top:44%;transform:rotate(22deg)}
+.landing .hero-copy{padding:16px 5%}
+.landing .hero h1{font-size:clamp(24px,2.5vw,34px);line-height:1.4}
+.hero-action{display:flex;align-items:center;gap:16px;margin:4px 0;color:#e7dafa}
+.hero-action .button{background:#decbff;color:#291a40;min-height:44px;padding:5px 15px;border-radius:24px;flex-direction:row-reverse}
+.landing .hero .shop-search{background:#faf8ff;border:1px solid #ffffffaa;max-width:100%;margin:8px 0;padding:3px}
 .landing .hero .shop-search input{color:#201333}
 .landing .hero .shop-search input::placeholder{color:#756681}
 .landing .hero .shop-search button{background:#2b1a45;color:white}
-.landing .quicklinks{color:#412a61;font-size:12px;flex-wrap:wrap;gap:5px 18px}
-.landing .quicklinks a{color:inherit}
+.landing .quicklinks{color:white;flex-wrap:wrap;gap:6px}
+.landing .quicklinks a{color:inherit;display:inline-flex;align-items:center;justify-content:center;border:1px solid #ffffff38;background:#ffffff0d;border-radius:30px;min-height:44px;padding:4px 13px;font-size:13px}
 .shelf .offer-band{background:radial-gradient(ellipse at 54% 0%,#7042a269,transparent 74%),linear-gradient(115deg,#261d3d,#3d275e);border:1px solid #694694;padding:18px 20px 20px}
 .pick-tabs{display:flex;gap:5px;flex-wrap:wrap}
 .pick-tabs .pick{color:#e3d8f6;background:transparent;border:none;font-size:13px;padding:5px 13px;min-height:34px}
@@ -638,14 +638,14 @@ body:has(.landing) .catrail{display:none}
 @media(max-width:360px){
  .pick-tabs .pick{font-size:10px}
  .landing .quicklinks{justify-content:start;gap:5px 10px}
- .landing .hero-copy{padding:12px}
+ .landing .hero-copy{padding:8px 12px}
  .shelf .cardinfo h3{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){.promo:hover .mini-pass{transform:rotate(-15deg)}}
 .brand strong{font:900 21px/1.2 Arial,sans-serif;letter-spacing:2px}.brand small{letter-spacing:1.4px}@media(max-width:420px){.brand strong{font-size:16px}.brand small{letter-spacing:.6px}}
 
 /* Layered service marks in the search banner */
-.landing .hero .app-stack{display:block;position:relative;aspect-ratio:1.8;max-width:500px;justify-self:center;pointer-events:none}
+.landing .hero .app-stack{display:block;position:relative;aspect-ratio:1.8;max-width:375px;height:auto;justify-self:center;pointer-events:none}
 .app-gem{position:absolute;display:grid;place-items:center;width:29%;aspect-ratio:1;top:18%;left:6%;transform:rotate(-16deg);border-radius:26%;border:1px solid white;background:linear-gradient(135deg,#fff,#fff2eb 66%,#e9cfd1);box-shadow:0 6px #dfbbcc,0 17px 22px #38205a55,inset 0 -5px 8px #73428112}
 .app-gem:nth-child(2){left:63%;top:9%;transform:rotate(13deg);background:linear-gradient(140deg,#fff,#e9e1ff);box-shadow:0 6px #bca5e6,0 17px 22px #38205a55}
 .app-gem:last-child{left:32%;width:34%;top:27%;transform:rotate(12deg);background:linear-gradient(140deg,#fff 15%,#f5f7fa 65%,#cfefdf);box-shadow:0 6px #abd7cb,0 18px 26px #36185966}
@@ -654,13 +654,13 @@ body:has(.landing) .catrail{display:none}
 .landing .hero .shop-search input{font-size:16px}
 .landing .hero .shop-search button{min-height:44px;min-width:44px}
 .shelf .offer-band{background:linear-gradient(115deg,#241c36,#37254f);border-color:#533970}
-.landing .quicklinks a:hover{text-decoration:underline}
+.landing .quicklinks a:hover{background:#ffffff21;text-decoration:none}
 @media(max-width:740px){
  .landing .hero .app-stack{position:absolute;top:13px;left:1%;width:42%;max-width:194px}
- .landing .hero .shop-search{margin-top:14px}
+ .landing .hero .shop-search{margin:4px 0}
  .landing .hero .shop-search input{min-width:0}
  .landing .hero h1{min-height:clamp(62px,14vw,82px)}
- .landing .quicklinks a{padding-block:5px}
+ .landing .quicklinks a{padding:3px 6px;flex:auto}
  .headtools .iconbtn,.headrow .mobile-controls{width:40px;height:40px}
 }
 
@@ -682,3 +682,55 @@ body:has(.landing) .catrail{display:none}
  .product-tile:nth-child(2n) .rim:before{animation-delay:-3s}
  .product-tile:nth-child(3n) .rim:before{animation-delay:-5s}
 }
+
+/* Home only: trust, purchase steps and help */
+.landing .assurance{margin:15px 0 0;padding:14px 0}
+.landing .assurance strong{font-size:14px}
+.landing .assurance small,.landing .offer-band .textlink,.landing .section-title .textlink,
+.landing .offer-band .pick,.landing .shortcut,.landing .button.shortcut,.landing .promo :is(p,small),
+.landing .shelf :is(.purpose,.plan-count,.discount,.cardfoot small,.marked-price del),
+body:has(.landing) :is(.footgrid p,.footgrid nav,.copyright,.account-label,.wide-label,.headernav a){font-size:13px}
+.landing .shelf .money{font-size:15px}
+.landing .shelf .cardinfo h3{font-size:16px}
+.landing .offer-band{margin-top:18px}
+.landing .pick-tabs .pick{min-height:40px}
+.sample-note{color:#dfd2ee;font-size:13px;margin-top:8px}
+.buy-steps{display:grid;grid-template-columns:repeat(3,1fr);padding:0;margin:0;gap:12px;list-style:none}
+.buy-steps li{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);padding:18px;border-radius:16px}
+.step-number{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:50%;font-size:19px;font-weight:bold;color:var(--brand);background:var(--panel2);border:1px solid var(--line)}
+.buy-steps p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.home-help{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}
+.home-help .guide-list{grid-template-columns:1fr;gap:10px}
+.home-help .guide,.home-help summary{font-size:15px}
+.home-help summary::marker{color:var(--brand)}
+.home-help details[open]{border-color:var(--brand)}
+@media(max-width:960px){
+ .landing .hero.compact{grid-template-columns:1.7fr 1fr}
+ .buy-steps,.home-help{grid-template-columns:1fr}
+ .buy-steps li{padding:12px 16px}
+}
+@media(max-width:740px){
+ .landing .hero-copy{padding:8px 12px}
+ .landing .hero .app-stack{top:0;max-width:119px}
+ .landing .hero h1{min-height:58px;max-width:58%;line-height:1.4;font-size:20px}
+ .hero-action{justify-content:space-between;font-size:13px;gap:4px;margin:0}
+ .hero-action .button{font-size:13px;white-space:nowrap;padding-inline:10px}
+ .landing .quicklinks{gap:4px}
+ .landing .assurance{gap:12px 6px}
+ .landing .assurance a{gap:6px;align-items:start}
+ .landing .assurance svg{margin-top:4px;flex:none}
+ .landing .assurance small{line-height:1.6}
+ .landing .shelf .offer-strip:nth-child(n){grid-auto-columns:min(79%,285px)}
+ .landing .shelf .cardimage{aspect-ratio:2.05}
+ .landing .shelf .cardinfo{padding-inline:13px}
+ .landing .shelf .cardfoot{margin-inline:13px}
+ .landing .shelf .slide.button{width:36px;min-height:36px}
+ .landing .shelf .section-title{row-gap:10px}
+ .landing .shortcut,.landing .button.shortcut{line-height:1.5}
+}
+@media(max-width:370px){
+ .landing .quicklinks{display:grid;grid-template-columns:1fr 1fr}
+ .landing .shortcuts{grid-template-columns:repeat(2,1fr)}
+}
+body:has(.landing) .brand small.english,body:has(.landing) .copyright .english{font-size:13px;letter-spacing:.4px}
+@media(max-width:740px){body:has(.landing) .headrow .brand small{display:none}}
